@@ -6,6 +6,13 @@ import java.util.List;
 public class Bibliotheque {
     private ArrayList<Livre> livre = new ArrayList<>();
     private ArrayList<Membre> membre = new ArrayList<>();
+
+    public Bibliotheque(Livre livre, Membre membre){
+        this.livre.add(livre);
+        this.membre.add(membre);
+    }
+
+
     public void ajouterLivre(Livre l) {
         livre.add(l);
     }
