@@ -28,6 +28,8 @@ public class Membre {
         return nbreEmprunt;
     }
 
+    }
+
     /*public void limiteAtteinte(int nbreEmprunt) throws LivreIndisponibleException{
         if(nbreEmprunt>3){
             throw new LivreIndisponibleException("Limite d'emprunt atteinte");

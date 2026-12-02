@@ -48,7 +48,7 @@ public class Bibliotheque {
 
     public void rendreLivre(int numeroMembre, String isbn){
         for(Livre l : livre){
-            if(!l.getIsbn().equals(isbn)){
+            if(l.getIsbn().equals(isbn) && l.getDisponible()==false){
                 for(Membre m : membre){
                     if(m.numero == numeroMembre){
                         m.retirerEmprunt(l);
@@ -56,5 +56,12 @@ public class Bibliotheque {
                 }
             }
         }
+    }
+
+    public void afficherCatalogue(){
+        for(Livre l : livre){
+            System.out.println("ISBN : "+l.getIsbn()+"Disponible : "+l.getDisponible());
+        }
+            
     }
 }
