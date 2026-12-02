@@ -10,6 +10,7 @@ public class Membre {
     public Membre(String nom,int numero){
         this.nom = nom;
         this.numero = numero;
+        this.nbreEmprunt = 0;
     }
 
     public void ajouterEmprunt(Livre livreCree) {
@@ -18,7 +19,7 @@ public class Membre {
             nbreEmprunt +=1;
         }
     }
-
+ 
     public void retirerEmprunt(Livre livreCree) {
         livreCree.rendre();
         nbreEmprunt -=1;
@@ -28,6 +29,6 @@ public class Membre {
         return nbreEmprunt;
     }
 
-    Livre v1 = new Livre(nom, nom, nom);
+    
 
 }
