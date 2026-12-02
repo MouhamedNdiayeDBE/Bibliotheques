@@ -1,4 +1,4 @@
-package Bibliotheques;
+package Biblio;
 
 public class Livre {
 
@@ -28,7 +28,7 @@ public class Livre {
     }
 
     public void emprunter(){
-        if(disponible==true){
+        if(disponible == true){
             disponible = false;  
         }
     }
@@ -38,13 +38,7 @@ public class Livre {
     }
 
     public String toString(){
-        return titre+" - "+auteur+" ["+disponible+"]";
+        return titre+" - "+auteur+" ["+(disponible ? "disponible" : "emprunté")+"]";
     }
-
-    /*public void dejaPris(boolean disponible) throws LivreIndisponibleException{
-        if(!disponible){
-            throw new LivreIndisponibleException("Livre deja Pris");
-        }
-    }*/
 
 }

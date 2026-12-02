@@ -1,41 +1,46 @@
-package Bibliotheques;
+package Biblio;
 
 import java.util.ArrayList;
 
 public class Membre {
-    public String nom;
-    public int numero;
-    public ArrayList<Livre> livresEmpruntes;
-    private int nbreEmprunt;
+    private String nom;
+    private int numero;
+    public ArrayList<Livre> livresEmpruntes = new ArrayList<>();
+    
     
     public Membre(String nom,int numero){
         this.nom = nom;
         this.numero = numero;
-        this.nbreEmprunt = 0;
+        
     }
 
-    public void ajouterEmprunt(Livre livreCree) {
-        if(nbreEmprunt<3){
-            livreCree.emprunter();
-            nbreEmprunt +=1;
-        }
+    public String getNom(){
+        return nom;
     }
- 
-    public void retirerEmprunt(Livre livreCree) {
-        livreCree.rendre();
-        nbreEmprunt -=1;
+
+    public int getNumero(){
+        return numero;
     }
 
     public int getNombreEmprunts(){
-        return nbreEmprunt;
+        return livresEmpruntes.size();
     }
 
-    }
-
-    /*public void limiteAtteinte(int nbreEmprunt) throws LivreIndisponibleException{
-        if(nbreEmprunt>3){
-            throw new LivreIndisponibleException("Limite d'emprunt atteinte");
+    public void ajouterEmprunt(Livre l) {
+        if(livresEmpruntes.size() < 3){
         }
-    }*/
-    
+        l.emprunter();
+        livresEmpruntes.add(l);
+    }
+ 
+    public boolean retirerEmprunt(Livre l) {
+        if (livresEmpruntes.remove(l)){
+        l.rendre();
+        return true;
+        }
+        return false;
+    }
 
+    }
+
+    
