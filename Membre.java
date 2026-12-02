@@ -4,7 +4,6 @@ public class Membre {
     public String nom;
     public int numero;
     public ArrayList<Livre> livresEmpruntes;
-    public int maxLivre=3;
     private int nbreEmprunt;
     
     public Membre(String nom,int numero){
@@ -14,7 +13,7 @@ public class Membre {
     }
 
     public void ajouterEmprunt(Livre livreCree) {
-        if(nbreEmprunt<maxLivre){
+        if(nbreEmprunt<3){
             livreCree.emprunter();
             nbreEmprunt +=1;
         }
@@ -29,6 +28,11 @@ public class Membre {
         return nbreEmprunt;
     }
 
+    /*public void limiteAtteinte(int nbreEmprunt) throws LivreIndisponibleException{
+        if(nbreEmprunt>3){
+            throw new LivreIndisponibleException("Limite d'emprunt atteinte");
+        }
+    }*/
     
 
 }

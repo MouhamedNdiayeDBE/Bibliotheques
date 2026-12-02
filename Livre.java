@@ -39,5 +39,10 @@ public class Livre {
         return titre+" - "+auteur+" ["+disponible+"]";
     }
 
-    
+    /*public void dejaPris(boolean disponible) throws LivreIndisponibleException{
+        if(!disponible){
+            throw new LivreIndisponibleException("Livre deja Pris");
+        }
+    }*/
+
 }
